@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+mujoco_env/
+*.mjb
+core
+core.*
+results/*.png
+results/*.npy
+results/*.csv
+
+# Third-party dependencies
+external/

@@ -1,0 +1,63 @@
+
+<mujoco model="connect4_workstation">
+
+    <compiler angle="degree"/>
+
+    <option gravity="0 0 -9.81"/>
+
+    <asset>
+        <material name="wood"
+                  rgba="0.65 0.43 0.23 1"/>
+        <material name="metal"
+                  rgba="0.65 0.68 0.72 1"/>
+    </asset>
+
+    <worldbody>
+
+        <light name="main_light"
+               pos="0 -1 2.5"
+               dir="0 0 -1"/>
+
+        <camera name="workstation_view"
+                pos="1.5 -1.8 1.5"
+                xyaxes="0.768 0.640 0 -0.310 0.372 0.875"/>
+
+        <geom name="floor"
+              type="plane"
+              size="3 3 0.1"
+              rgba="0.75 0.75 0.75 1"/>
+
+        <!-- Tabletop: surface at z = 0.75 m -->
+        <geom name="tabletop"
+              type="box"
+              pos="0 0 0.725"
+              size="0.60 0.35 0.025"
+              material="wood"/>
+
+        <!-- Four legs -->
+        <geom name="front_left_leg"
+              type="box"
+              pos="-0.54 -0.29 0.35"
+              size="0.025 0.025 0.35"
+              material="metal"/>
+
+        <geom name="front_right_leg"
+              type="box"
+              pos="0.54 -0.29 0.35"
+              size="0.025 0.025 0.35"
+              material="metal"/>
+
+        <geom name="back_left_leg"
+              type="box"
+              pos="-0.54 0.29 0.35"
+              size="0.025 0.025 0.35"
+              material="metal"/>
+
+        <geom name="back_right_leg"
+              type="box"
+              pos="0.54 0.29 0.35"
+              size="0.025 0.025 0.35"
+              material="metal"/>
+
+    </worldbody>
+</mujoco>

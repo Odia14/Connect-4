@@ -1,0 +1,128 @@
+
+<mujoco model="connect4_board">
+    <compiler angle="degree"/>
+    <option gravity="0 0 -9.81"/>
+
+    <visual>
+        <global azimuth="135" elevation="-20"/>
+    </visual>
+
+    <asset>
+        <material name="board_blue"
+                  rgba="0.05 0.30 0.85 1"/>
+        <material name="slot_dark"
+                  rgba="0.08 0.12 0.20 1"/>
+        <material name="frame_blue"
+                  rgba="0.02 0.18 0.55 1"/>
+    </asset>
+
+    <worldbody>
+        <light pos="0 -1 2"
+               dir="0 0 -1"
+               diffuse="1 1 1"/>
+
+        <camera name="front_view"
+                pos="0 -1.0 0.55"
+                xyaxes="1 0 0 0 0 1"/>
+
+        <geom name="floor"
+              type="plane"
+              size="2 2 0.1"
+              rgba="0.75 0.75 0.75 1"/>
+
+        <!-- Fixed Connect-4 board -->
+        <body name="connect4_board"
+              pos="0 0 0.40">
+
+            <!-- Main rectangular backing -->
+            <geom name="board_panel"
+                  type="box"
+                  pos="0 0 0"
+                  size="0.1675 0.006 0.145"
+                  material="board_blue"
+                  contype="0"
+                  conaffinity="0"/>
+
+            <!-- Outer frame -->
+            <geom name="left_frame"
+                  type="box"
+                  pos="-0.164 0 0"
+                  size="0.005 0.012 0.145"
+                  material="frame_blue"/>
+
+            <geom name="right_frame"
+                  type="box"
+                  pos="0.164 0 0"
+                  size="0.005 0.012 0.145"
+                  material="frame_blue"/>
+
+            <geom name="top_frame"
+                  type="box"
+                  pos="0 0 0.140"
+                  size="0.1675 0.012 0.005"
+                  material="frame_blue"/>
+
+            <geom name="bottom_frame"
+                  type="box"
+                  pos="0 0 -0.140"
+                  size="0.1675 0.012 0.005"
+                  material="frame_blue"/>
+
+            <!-- 42 circular slot markers -->
+            <!-- Start at bottom-left, 45 mm spacing -->
+            <body name="slot_grid_origin"
+                  pos="-0.135 -0.0075 -0.1125">
+
+                <replicate count="7"
+                           sep="_c"
+                           offset="0.045 0 0">
+
+                    <replicate count="6"
+                               sep="_r"
+                               offset="0 0 0.045">
+
+                        <geom name="slot"
+                              type="cylinder"
+                              euler="90 0 0"
+                              size="0.020 0.001"
+                              material="slot_dark"
+                              contype="0"
+                              conaffinity="0"/>
+
+                    </replicate>
+                </replicate>
+            </body>
+
+            <!-- Column release reference points -->
+            <body name="column_reference_origin"
+                  pos="-0.135 -0.025 0.175">
+
+                <replicate count="7"
+                           sep="_"
+                           offset="0.045 0 0">
+
+                    <site name="column_target"
+                          type="sphere"
+                          size="0.004"
+                          rgba="0 1 0 1"/>
+
+                </replicate>
+            </body>
+
+        </body>
+
+        <!-- Supporting legs -->
+        <geom name="left_leg"
+              type="box"
+              pos="-0.145 0 0.13"
+              size="0.008 0.012 0.13"
+              material="frame_blue"/>
+
+        <geom name="right_leg"
+              type="box"
+              pos="0.145 0 0.13"
+              size="0.008 0.012 0.13"
+              material="frame_blue"/>
+
+    </worldbody>
+</mujoco>
