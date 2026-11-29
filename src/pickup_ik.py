@@ -23,12 +23,12 @@ target = token + np.array([0.0, 0.0, 0.10])
 
 # Rotate the HOME gripper frame 90 degrees around world Z.
 R_home = d.site_xmat[sid].reshape(3, 3).copy()
-Rz = np.array([
-    [0.0, -1.0, 0.0],
-    [1.0,  0.0, 0.0],
-    [0.0,  0.0, 1.0]
-])
-R_target = Rz @ R_home
+
+# Edge grip: preserve the HOME gripper orientation.
+# Fingers close along world X, across the token diameter.
+# Gripper remains pointing downward.
+R_target = R_home.copy()
+
 
 jacp = np.zeros((3, m.nv))
 jacr = np.zeros((3, m.nv))
@@ -136,5 +136,7 @@ print("Joint angles (deg):", np.round(np.degrees(best), 2))
 print("Contacts:", d.ncon)
 print("PASS: Collision-free pre-grasp IK solution found.")
 
-np.save("results/pickup_pregrasp_q.npy", best)
-print("Saved: results/pickup_pregrasp_q.npy")
+
+np.save("results/pickup_edge_pregrasp_q.npy", best)
+print("Saved: results/pickup_edge_pregrasp_q.npy")
+

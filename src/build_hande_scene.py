@@ -47,7 +47,7 @@ for side, x, direction in [
 ]:
     finger = ET.SubElement(gripper, "body", {
         "name": f"hande_{side}_finger",
-        "pos": f"{x} 0 0.105",
+        "pos": f"{x} 0 0.115",
     })
 
     ET.SubElement(finger, "joint", {
@@ -62,7 +62,7 @@ for side, x, direction in [
     ET.SubElement(finger, "geom", {
         "name": f"hande_{side}_pad",
         "type": "box",
-        "size": "0.008 0.018 0.045",
+        "size": "0.008 0.018 0.015",
         "mass": "0.06",
         "rgba": "0.08 0.09 0.10 1",
     })
@@ -80,7 +80,7 @@ ET.SubElement(gripper, "site", {
 # when both fingers are opened symmetrically.
 ET.SubElement(gripper, "site", {
     "name": "grasp_site",
-    "pos": "0 0 0.105",
+    "pos": "0 0 0.115",
     "size": "0.004",
     "rgba": "1 1 0 1",
 })
