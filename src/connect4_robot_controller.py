@@ -131,6 +131,12 @@ class Connect4RobotController:
             self.step(qd, dqd, ddqd)
             self.sync(k)
 
+            if k > 0 and k % max(1, n // 4) == 0:
+                print(
+                    f"  Motion progress: {100*k/n:.0f}%",
+                    flush=True
+                )
+
         error = np.max(np.abs(self.arm.q(self.d) - target))
         print("Final joint error:", round(error, 6), "rad")
 
