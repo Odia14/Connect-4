@@ -98,6 +98,10 @@ class PhysicalConnect4Controller(Connect4RobotController):
         if color is None:
             color = [1.0, 0.85, 0.0, 1.0]
 
+        # The AI carries a yellow token from pickup onward.
+        # Match its color to the dynamic token created at release.
+        self.token_geom.rgba[:] = color
+
         q_board = self.poses[(column, "hover")]
         q_aligned = np.load(
             f"results/column{column}_aligned_hover_q.npy"
