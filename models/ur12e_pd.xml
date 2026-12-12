@@ -3,13 +3,13 @@
   <compiler angle="radian" />
 
   <asset>
-    <mesh name="base" content_type="model/stl" file="/home/odia/robot_connect4/Universal_Robots_ROS2_Description/meshes/ur10e/collision/base.stl" />
-    <mesh name="shoulder" content_type="model/stl" file="/home/odia/robot_connect4/Universal_Robots_ROS2_Description/meshes/ur10e/collision/shoulder.stl" />
-    <mesh name="upperarm" content_type="model/stl" file="/home/odia/robot_connect4/Universal_Robots_ROS2_Description/meshes/ur10e/collision/upperarm.stl" />
-    <mesh name="forearm" content_type="model/stl" file="/home/odia/robot_connect4/Universal_Robots_ROS2_Description/meshes/ur10e/collision/forearm.stl" />
-    <mesh name="wrist1" content_type="model/stl" file="/home/odia/robot_connect4/Universal_Robots_ROS2_Description/meshes/ur10e/collision/wrist1.stl" />
-    <mesh name="wrist2" content_type="model/stl" file="/home/odia/robot_connect4/Universal_Robots_ROS2_Description/meshes/ur10e/collision/wrist2.stl" />
-    <mesh name="wrist3" content_type="model/stl" file="/home/odia/robot_connect4/Universal_Robots_ROS2_Description/meshes/ur10e/collision/wrist3.stl" />
+    <mesh name="base" content_type="model/stl" file="/opt/ros/jazzy/share/ur_description/meshes/ur10e/collision/base.stl" />
+    <mesh name="shoulder" content_type="model/stl" file="/opt/ros/jazzy/share/ur_description/meshes/ur10e/collision/shoulder.stl" />
+    <mesh name="upperarm" content_type="model/stl" file="/opt/ros/jazzy/share/ur_description/meshes/ur10e/collision/upperarm.stl" />
+    <mesh name="forearm" content_type="model/stl" file="/opt/ros/jazzy/share/ur_description/meshes/ur10e/collision/forearm.stl" />
+    <mesh name="wrist1" content_type="model/stl" file="/opt/ros/jazzy/share/ur_description/meshes/ur10e/collision/wrist1.stl" />
+    <mesh name="wrist2" content_type="model/stl" file="/opt/ros/jazzy/share/ur_description/meshes/ur10e/collision/wrist2.stl" />
+    <mesh name="wrist3" content_type="model/stl" file="/opt/ros/jazzy/share/ur_description/meshes/ur10e/collision/wrist3.stl" />
   </asset>
 
   <worldbody>

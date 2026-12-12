@@ -1,4 +1,5 @@
 
+from pathlib import Path
 import time
 
 import mujoco
@@ -6,7 +7,7 @@ import mujoco.viewer
 import numpy as np
 
 MODEL_PATH = (
-    "/home/odia/connect4_robot/models/"
+    str(Path(__file__).resolve().parent.parent / "models") + "/"
     "ur12e_controlled.xml"
 )
 

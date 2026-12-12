@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="connect4_ur10e_token">
-  <compiler angle="radian" meshdir="/home/odia/connect4_robot/models/ur10e/assets" autolimits="true" />
+  <compiler angle="radian" meshdir="ur10e/assets" autolimits="true" />
   <option integrator="implicitfast" />
   <default>
     <default class="ur10e">
