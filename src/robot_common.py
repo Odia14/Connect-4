@@ -13,16 +13,18 @@ import numpy as np
 JOINTS = ["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint",
           "wrist_1_joint", "wrist_2_joint", "wrist_3_joint"]
 
-HOME = np.array([0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0])
+# Real UR12e home pose, from /joint_states. That topic lists joints
+# alphabetically (elbow, shoulder_lift, shoulder_pan, wrist_1, wrist_2,
+# wrist_3); reordered here into JOINTS order.
+HOME = np.array([-0.0092066, -1.5708109, -1.5707928,
+                 -1.5707741, 1.5707896, 0.0])
 if os.environ.get("ARM", "ur12e").lower() == "ur10e":
     # Menagerie UR10e: its pan zero is rotated 180 deg from the URDF-imported
     # UR12e, so use Menagerie's own home keyframe (arm facing sideways).
     HOME = np.array([-1.5708, -1.5708, 1.5708, -1.5708, -1.5708, 0.0])
 
-# PROVISIONAL. Torque limits follow what I remember of Menagerie's UR10e
-# (330/330/150/56/56/56 N*m). Open universal_robots_ur10e/ur10e.xml and the
-# UR12e datasheet and confirm before quoting these in the report.
-TORQUE_LIMITS = np.array([330., 330., 150., 56., 56., 56.])
+# UR12e effort limits, matching models/ur12e.urdf (330/330/150/54/54/54 N*m).
+TORQUE_LIMITS = np.array([330., 330., 150., 54., 54., 54.])
 
 # Reflected rotor inertia (kg*m^2). Imported model has ZERO armature, which is
 # unphysical and is what made the wrists so touchy. Tunable starting values.
