@@ -11,10 +11,11 @@ it on the real arm with Nivii present, a spotter at the emergency stop and the
 speed slider at 10 percent.
 
 NOT VALIDATED ON THE REAL CELL. The poses use the measured board, table and
-token sizes, but the pan_offset that ties the simulator frame to the robot's
-(sheet row A5) has not been read from the pendant, and the pickup height and
-gripper opening are still simulator values. Treat every pose as unverified
-until you have checked it by hand.
+token sizes and are in the real UR12e joint convention (pan_offset 0). They
+ASSUME the arm is mounted so that pan = 0 points at the board (sheet row A5,
+not read from the pendant), and the pickup height and gripper opening are
+still simulator values. Treat every pose as unverified until you have checked
+it by hand.
 """
 import math
 from pathlib import Path
@@ -52,7 +53,7 @@ class ColumnMove(Node):
             'controller', 'scaled_joint_trajectory_controller')
         self.declare_parameter('column', 4)               # 1..7
         self.declare_parameter('results_dir', find_results_dir())
-        self.declare_parameter('pan_offset', math.pi)     # sim -> robot frame
+        self.declare_parameter('pan_offset', 0.0)         # sim -> robot frame
         self.declare_parameter('max_step', 0.8)           # rad per joint
         self.declare_parameter('execute', False)          # dry run by default
         self.current = None
@@ -97,7 +98,7 @@ def main():
         sim_release = np.load(results / f'column{column}_release_q.npy')
     except FileNotFoundError as exc:
         log.error(f'Missing pose file: {exc.filename}. Set results_dir or '
-                  'generate them with: ARM=ur10e PYTHONPATH=src python '
+                  'generate them with: PYTHONPATH=src python '
                   'src/generate_real_release_poses.py in the Connect-4 repo.')
         return finish(node)
 

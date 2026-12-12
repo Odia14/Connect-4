@@ -23,14 +23,15 @@ def wrap_near(angle, reference):
     return angle + 2 * math.pi * round((reference - angle) / (2 * math.pi))
 
 
-def sim_to_robot(q, current, pan_offset):
-    """Convert a pose solved in the simulator frame to the robot's joint angles.
+def sim_to_robot(q, current, pan_offset=0.0):
+    """Convert a simulated pose to the robot's joint angles.
 
-    The simulator's UR10e-frame board scene has its pan zero rotated by pi
-    relative to the UR12e URDF/ROS frame (verified by forward kinematics),
-    so pan_offset defaults to pi. It is the one number that ties the sim cell
-    to the real cell. The board position is now measured; pi itself is still
-    unconfirmed against the pendant (sheet row A5).
+    The real-cell scenes are in the real UR12e joint convention (the robot is
+    turned in the scene so its joints equal the real ones), so pan_offset is 0
+    and only the 2*pi wrap nearest the current pan is applied. The old
+    UR10e-frame poses in results/ needed pan_offset = pi. Whether the real
+    arm really has pan = 0 pointing at the board is sheet row A5, not yet
+    read from the pendant.
     """
     out = list(map(float, q))
     out[0] = wrap_near(out[0] + pan_offset, current[0])

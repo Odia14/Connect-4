@@ -25,6 +25,8 @@ setup(
     entry_points={
         'console_scripts': [
             'column_move = connect4_ros.column_move:main',
+            'play_game = connect4_ros.play_game:main',
+            'hande_urcap_bridge = connect4_ros.hande_urcap_bridge:main',
         ],
     },
 )
