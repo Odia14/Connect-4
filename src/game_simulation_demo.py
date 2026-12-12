@@ -16,14 +16,14 @@ from game_engine import Connect4, HUMAN, ROBOT
 from robot_common import Arm, HOME
 
 
-MODEL = "models/connect4_ur10e_game.xml"
+MODEL = "models/connect4_ur12e_game.xml"
 
 model = mujoco.MjModel.from_xml_path(MODEL)
 data = mujoco.MjData(model)
 
 game = Connect4()
 
-# Keep the UR10e in its HOME configuration.
+# Keep the UR12e in its HOME configuration.
 Arm(model).set_q(data, HOME)
 mujoco.mj_forward(model, data)
 

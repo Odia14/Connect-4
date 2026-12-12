@@ -16,8 +16,9 @@ JOINTS = ["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint",
 # Real UR12e home pose, from /joint_states. That topic lists joints
 # alphabetically (elbow, shoulder_lift, shoulder_pan, wrist_1, wrist_2,
 # wrist_3); reordered here into JOINTS order.
-HOME = np.array([-0.0092066, -1.5708109, -1.5707928,
-                 -1.5707741, 1.5707896, 0.0])
+UR12E_HOME = np.array([-0.0092066, -1.5708109, -1.5707928,
+                       -1.5707741, 1.5707896, 0.0])
+HOME = UR12E_HOME.copy()
 if os.environ.get("ARM", "ur12e").lower() == "ur10e":
     # Menagerie UR10e: its pan zero is rotated 180 deg from the URDF-imported
     # UR12e, so use Menagerie's own home keyframe (arm facing sideways).

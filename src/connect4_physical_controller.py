@@ -4,6 +4,8 @@ Virtual grasp and idealized release handoff.
 Released pieces remain dynamic and collidable.
 """
 
+import os
+
 import mujoco
 import numpy as np
 
@@ -13,7 +15,10 @@ from connect4_robot_controller import Connect4RobotController
 class PhysicalConnect4Controller(Connect4RobotController):
     def __init__(self, viewer=None):
         super().__init__(
-            model_path="models/connect4_ur10e_physical_game.xml",
+            model_path=os.environ.get(
+                "CONNECT4_MODEL",
+                "models/connect4_ur10e_physical_game.xml",
+            ),
             viewer=viewer,
         )
 
