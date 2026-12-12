@@ -17,77 +17,51 @@ board" is the direction from the origin to the board's centre.
 
 Units: millimetres. The sim value is in brackets after the description.
 
-Measured 2026-12-11 by the team: the filled values below marked "measured".
-Still open: everything in sections A, C (pickup), D, E, F, G and H, plus B1 to B4.
-
----
-
-## Differences from the simulation (from the measurements so far)
-
-| Quantity | Sim | Real | Effect |
-|----------|-----|------|--------|
-| Token diameter | 40 | 30.32 | grasp width and slot fit change |
-| Token thickness | 8 | 5.1 | |
-| Column / row spacing | 45 / 40 | 33 / 33 | every release pose moves |
-| Top entry height above table | 545 | 243 | board is about 300 lower, so all column poses are wrong |
-| Slot opening width | about 43 | 31 | clearance for the token is only 0.68 mm (31 - 30.32) |
-| Slot depth | about 14 | 8 | |
-
-**Consequences.** The poses in `results/` and every `connect4_*` scene use the
-simulated board, so none of them can be sent to the real robot. The simulated
-board stands on legs at 260 mm and is about 325 mm wide; the real one sits on
-a 23 mm base and is 253 mm wide. The scene needs to be rebuilt from these
-numbers. Also, a token only 0.68 mm narrower than its opening has to be
-placed to well under half a millimetre across the slot, which is tighter than
-the board position can be measured by ruler. Expect to need a funnel or
-lead-in guide on top of the board, or a drop-from-height routine that lets
-the board guide the token.
-
 ---
 
 ## A. Robot and table
 
 | # | What | Sim assumes | Your value |
 |---|------|-------------|------------|
-| A1 (R) | Table top height above floor | 750 | |
-| A2 (R) | Table top size: length x width | 1200 x 700 | |
-| A3 (R) | Origin position on the table: distance to the table edge **away from** the board, and to the edge **toward** the board; also distance to the front and back edges | 280 away, 920 toward, centred on the width | |
-| A4 (R) | Is the robot base bolted/clamped to the table, or free-standing on the floor? | table-mounted | |
+| A1 (R) | Table top height above floor | 750 | 810|
+| A2 (R) | Table top size: length x width | 1200 x 700 | 1825 x 760|
+| A3 (R) | Origin position on the table: distance to the table edge **away from** the board, and to the edge **toward** the board; also distance to the front and back edges | 280 away, 920 toward, centred on the width | 605 away, 1220 toward,centred on the width|
+| A4 (R) | Is the robot base bolted/clamped to the table, or free-standing on the floor? | table-mounted | table-mounted|
 | A5 (R) | Direction the arm points when **shoulder_pan = 0**: toward the board, away from it, or sideways (left/right looking from behind the robot). Read it from the pendant's Move tab, Joint position, only at Home, no jogging needed | sim frame is rotated 180 deg from ROS | |
-| A6 (N) | Nearest wall or fixed obstacle to the robot, and its distance | none | |
+| A6 (N) | Nearest wall or fixed obstacle to the robot, and its distance | none | none|
 
 ## B. Board (the Connect-4 frame)
 
 | # | What | Sim assumes | Your value |
 |---|------|-------------|------------|
-| B1 (R) | Horizontal distance, origin to **column 1** slot centre, along the table | 755 | |
-| B2 (R) | Same for **column 7** | 485 | |
-| B3 (R) | Sideways offset of the slot line from the origin (0 = directly in line) | 0 | |
-| B4 (R) | Which way do the columns run: column 1 is nearest to or farthest from the robot? | col 1 farthest, col 7 nearest | |
-| B5 (R) | Column spacing (centre to centre) | 45 | **33** (measured) |
+| B1 (R) | Horizontal distance, origin to **column 1** slot centre, along the table | 755 | 1030|
+| B2 (R) | Same for **column 7** | 485 | 820 |
+| B3 (R) | Sideways offset of the slot line from the origin (0 = directly in line) | 0 | 0|
+| B4 (R) | Which way do the columns run: column 1 is nearest to or farthest from the robot? | col 1 farthest, col 7 nearest | col 1 farthest, col 7 nearest|
+| B5 (R) | Column spacing (centre to centre) | 45 | **35** (measured) |
 | B6 (R) | Height of the **top of the board** above the table top | 545 | **243** (measured: top entry height above tabletop) |
 | B7 (R) | Height of the **bottom row's token centre** above the table top | 288 | about 46 (derived: 23 base + 7 margin + 16.5; please confirm) |
-| B8 (R) | Row spacing (centre to centre) | 40 | **33** (measured) |
-| B9 (R) | Slot opening width between the dividers (the gap a token falls through) | about 43 | **31** (measured: top entry width) |
+| B8 (R) | Row spacing (centre to centre) | 40 | **35** (measured) |
+| B9 (R) | Slot opening width between the dividers (the gap a token falls through) | about 43 | **35** (measured: top entry width; confirmed: inner width of slot row 245, centre 1 to centre 7 = 210, so opening = 245 - 6 x 35 = 35) |
 | B10 (R) | Slot depth front to back (the space the token sits in) | about 14 | **8** (measured: top entry depth); board is 9 thick |
-| B11 (R) | Board tilt: does it stand vertical on a flat base? Any lean or wobble? | vertical, rigid | |
-| B12 (N) | Is the board fixed to the table, or can a robot touch move it? | fixed | |
+| B11 (R) | Board tilt: does it stand vertical on a flat base? Any lean or wobble? | vertical, rigid |vertical,rigid |
+| B12 (N) | Is the board fixed to the table, or can a robot touch move it? | fixed |fixed |
 | B13 (N) | Photo of the board from the robot side and from above | | |
-| B14 (R) | Playing grid size: width x height x thickness | about 325 x 290 x 24 | **253 x 212 x 9** (measured) |
-| B15 (R) | Supporting base: width x depth x height | stand legs, board bottom 260 above table | **256 x 252 x 23** (measured) |
+| B14 (R) | Playing grid size: width x height x thickness | about 325 x 290 x 24 | **255x 195 x 13**(measured) |
+| B15 (R) | Supporting base: width x depth x height | stand legs, board bottom 260 above table | **261x 260 x 26** (measured) |
 
 ## C. Tokens and pickup
 
 | # | What | Sim assumes | Your value |
 |---|------|-------------|------------|
-| C1 (R) | Token diameter | 40 | **30.32** (measured) |
-| C2 (R) | Token thickness | 8 | **5.1** (measured) |
-| C3 (R) | Token mass (one) | 10 g | |
-| C4 (R) | Pickup spot: horizontal distance from origin, toward the board | 370 | |
-| C5 (R) | Pickup spot: sideways offset (left or right of the line to the board) | 200 | |
+| C1 (R) | Token diameter | 40 | 30.32|
+| C2 (R) | Token thickness | 8 | 5.1|
+| C3 (R) | Token mass (one) | 10 g | 10|
+| C4 (R) | Pickup spot: horizontal distance from origin, toward the board | 370 | 320|
+| C5 (R) | Pickup spot: sideways offset (left or right of the line to the board) | 200 | 200|
 | C6 (R) | Token resting height above the table (centre) | 33 | |
-| C7 (R) | How are tokens presented: lying flat, standing on edge, stacked, in a holder? | one token in a holder | |
-| C8 (R) | Do you need to pick several tokens in turn? Where does the next one come from? | single | |
+| C7 (R) | How are tokens presented: lying flat, standing on edge, stacked, in a holder? | one token in a holder | one token in a holder|
+| C8 (R) | Do you need to pick several tokens in turn? Where does the next one come from? | single | single|
 
 ## D. Gripper (Hande-E)
 
@@ -103,19 +77,19 @@ the board guide the token.
 
 | # | What | Sim assumes | Your value |
 |---|------|-------------|------------|
-| E1 (R) | Anything else on the table or in the reach zone (cables, clamps, monitors, bags) | nothing | |
-| E2 (R) | Lowest safe height for the gripper above the table away from the board (the lab guide uses 150 for Activity 2; the sim has no rule) | none set | |
-| E3 (R) | Is there a ceiling light, shelf or cable overhead within 1.5 m of the base? | nothing | |
-| E4 (N) | Places the arm must never go (human standing spot, door) | none | |
+| E1 (R) | Anything else on the table or in the reach zone (cables, clamps, monitors, bags) | nothing | nothing|
+| E2 (R) | Lowest safe height for the gripper above the table away from the board (the lab guide uses 150 for Activity 2; the sim has no rule) | none set | lets go teh same as lab guide|
+| E3 (R) | Is there a ceiling light, shelf or cable overhead within 1.5 m of the base? | nothing | nothing|
+| E4 (N) | Places the arm must never go (human standing spot, door) | none | none|
 
 ## F. Robot facts to confirm (pendant, read only)
 
 | # | What | Lab guide says | Your value |
 |---|------|----------------|------------|
-| F1 (R) | Safety checksum at top right | 0308 AC38 | |
-| F2 (R) | Payload on the Initialize screen | 1.370 kg | |
-| F3 (R) | Robot IP (Menu, About) | 10.18.1.106 | |
-| F4 (R) | Joint angles at the **Home** pose in degrees (Move tab, Home button) | pan -0.5, lift -90, elbow -90, wrist 1 -90, wrist 2 90, wrist 3 0 | |
+| F1 (R) | Safety checksum at top right | 0308 AC38 | exactly what the lab guide says |
+| F2 (R) | Payload on the Initialize screen | 1.370 kg |exactly what the lab guide says  |
+| F3 (R) | Robot IP (Menu, About) | 10.18.1.106 | exactly what the lab guide says |
+| F4 (R) | Joint angles at the **Home** pose in degrees (Move tab, Home button) | pan -0.5, lift -90, elbow -90, wrist 1 -90, wrist 2 90, wrist 3 0 | exactly what the lab guide says |
 | F5 (N) | Joint angles at the **park** pose | not recorded | |
 
 ## G. Best option: Base-frame readings with the pendant (optional)
@@ -136,9 +110,9 @@ the TCP **X, Y, Z in mm**.
 
 | # | Question | Your answer |
 |---|----------|-------------|
-| H1 | When is Nivii next available for a first ROS run? | |
-| H2 | Can you use URSim (Option B, Docker) on the lab PC? | |
-| H3 | Which deadline or demo date should I plan against? | |
+| H1 | When is Nivii next available for a first ROS run? | don't know|
+| H2 | Can you use URSim (Option B, Docker) on the lab PC? | yes we can if need be |
+| H3 | Which deadline or demo date should I plan against? | 17th December|
 
 ---
 

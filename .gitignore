@@ -10,6 +10,8 @@ core.*
 results/*.png
 results/*.npy
 results/*.csv
+results_real/*.npy
+results_real/*.csv
 
 # Third-party dependencies
 external/
