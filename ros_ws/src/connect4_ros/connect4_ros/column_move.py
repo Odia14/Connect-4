@@ -1,17 +1,20 @@
 """Move the real (or mock) UR12e to a Connect-4 column: hover, release, hover.
 
-Loads the poses the simulator solved (results/column<N>_aligned_hover_q.npy and
-column<N>_release_q.npy), converts them to the robot's frame, checks them and
-only then, if execute:=true, sends one trajectory.
+Loads the poses solved for the measured real board (results_real/
+column<N>_aligned_hover_q.npy and column<N>_release_q.npy, made by
+src/generate_real_release_poses.py), converts them to the robot's frame,
+checks them and only then, if execute:=true, sends one trajectory.
 
 SAFE BY DEFAULT: execute is false, so this prints the plan and exits without
 moving anything. Run it that way first, then on mock hardware, and only run
 it on the real arm with Nivii present, a spotter at the emergency stop and the
 speed slider at 10 percent.
 
-NOT VALIDATED ON THE REAL CELL. The simulator's board position and the
-pan_offset that ties its frame to the robot's have not been measured in the
-FlexLab. Treat every pose as unverified until you have checked it by hand.
+NOT VALIDATED ON THE REAL CELL. The poses use the measured board, table and
+token sizes, but the pan_offset that ties the simulator frame to the robot's
+(sheet row A5) has not been read from the pendant, and the pickup height and
+gripper opening are still simulator values. Treat every pose as unverified
+until you have checked it by hand.
 """
 import math
 from pathlib import Path
@@ -31,10 +34,14 @@ from connect4_ros.plan import JOINTS
 
 
 def find_results_dir():
-    """Walk up from this file (resolves --symlink-install) to a results/ dir."""
+    """Walk up from this file (resolves --symlink-install) to results_real/.
+
+    Deliberately not results/: those poses were solved for the old simulated
+    board and are wrong for the real one.
+    """
     for parent in Path(__file__).resolve().parents:
-        if (parent / 'results').is_dir():
-            return str(parent / 'results')
+        if (parent / 'results_real').is_dir():
+            return str(parent / 'results_real')
     return ''
 
 
@@ -90,7 +97,8 @@ def main():
         sim_release = np.load(results / f'column{column}_release_q.npy')
     except FileNotFoundError as exc:
         log.error(f'Missing pose file: {exc.filename}. Set results_dir or '
-                  'run ./regenerate_results.sh in the Connect-4 repo.')
+                  'generate them with: ARM=ur10e PYTHONPATH=src python '
+                  'src/generate_real_release_poses.py in the Connect-4 repo.')
         return finish(node)
 
     # 1. Where is the robot now?

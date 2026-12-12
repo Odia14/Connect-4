@@ -29,7 +29,8 @@ def sim_to_robot(q, current, pan_offset):
     The simulator's UR10e-frame board scene has its pan zero rotated by pi
     relative to the UR12e URDF/ROS frame (verified by forward kinematics),
     so pan_offset defaults to pi. It is the one number that ties the sim cell
-    to the real cell and must be re-measured for the real board position.
+    to the real cell. The board position is now measured; pi itself is still
+    unconfirmed against the pendant (sheet row A5).
     """
     out = list(map(float, q))
     out[0] = wrap_near(out[0] + pan_offset, current[0])
