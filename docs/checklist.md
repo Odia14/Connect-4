@@ -14,10 +14,21 @@ source ~/Connect-4/ros_ws/install/setup.bash
 
 ## Stage 0: a few minutes, no robot motion
 
-- [ ] Find out how the Hande gripper is commanded and tell Claude. Options:
-  the pendant's UR+ gripper screen, a ROS service or action, or a URScript
-  socket. Ask Nivii, or check the lab guide for how Activity 2 did it.
-  (Until then the node asks you to close and open it by hand.)
+- [ ] Gripper control is the Robotiq URCap socket (robot port 63352), through
+  the bridge copied from the kite workspace. The robot is at 10.18.1.106, the
+  same as the UR driver. Needs the Robotiq Grippers URCap installed on the
+  robot. Take any `/joint_states` calibration readings **before** starting the
+  bridge, because it also publishes gripper-only messages on `/joint_states`.
+  1. Terminal A (the two `source` lines first):
+     `ros2 run connect4_ros hande_urcap_bridge --ros-args -p robot_ip:=10.18.1.106`
+     It exits with "cannot reach the Robotiq URCap" if the URCap is missing.
+  2. **Keep fingers clear.** Activation closes and opens the gripper once:
+     `ros2 service call /hande_urcap_bridge/activate std_srvs/srv/Trigger`
+  3. Test with the gripper empty (open is 0.025 per finger, closed is 0):
+     `ros2 action send_goal /gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.0, max_effort: 20.0}}"`
+     then the same with `position: 0.025`.
+  4. Use `-p gripper:=ros` with `play_game`. It stops with "no token was
+     picked up" if the close does not stall on a token.
 - [x] Check the token holder is still where the gripper was held for the
   pickup reading (655 mm toward the board, 341 mm left of the base axis),
   with a token in it.
@@ -82,14 +93,15 @@ the board entry at release.
 
 ## Stage 5: the first autonomous pick (needs the gripper working)
 
-- [ ] Pick-and-drop software is written (`play_game`, gripper is manual
-  until the method from stage 0 is known).
+- [ ] Pick-and-drop software is written (`play_game`). Use `-p gripper:=ros`
+  with the bridge from stage 0 running; the default `manual` asks you to
+  close and open it on the pendant instead.
 - [ ] Watch the first descent to the token closely: the pickup height (C6)
   is still the simulator's value.
 - [ ] With the robot at 10 percent, run one pick and drop into column 4:
-  `ros2 run connect4_ros play_game --ros-args -p column:=4 -p execute:=true`
-  (it asks you to close and open the gripper on the pendant at the right
-  moments).
+  `ros2 run connect4_ros play_game --ros-args -p column:=4 -p execute:=true -p gripper:=ros`
+  (without `gripper:=ros` it asks you to close and open the gripper on the
+  pendant at the right moments).
 
 ## Stage 6: the full game
 
@@ -97,16 +109,16 @@ the board entry at release.
   minimax AI answers, and the robot picks and drops its token. You drop your
   own red token by hand and reload the holder when asked.
 - [ ] Start with a short game:
-  `ros2 run connect4_ros play_game --ros-args -p mode:=game -p execute:=true`
+  `ros2 run connect4_ros play_game --ros-args -p mode:=game -p execute:=true -p gripper:=ros`
 
 ## Still open on the measurement sheet (`docs/real_cell_measurements.md`)
 
 - [ ] A5: confirm which way the arm points at pan = 0 (the poses assume it
   points at the board; your joint-state readings agree).
 - [ ] C6: token resting height in the holder.
-- [ ] D1, D2, D4, D5: gripper opening, whether a token slips at low force,
-  the tool centre point on the pendant, and whether the gripper can be
-  commanded from software.
+- [ ] D1, D2: gripper opening that grips the token, and whether a token slips
+  at the 20 N minimum force. D4: confirm the pendant TCP offset is 0 (the
+  fingertip length, 168 mm, is measured). D5 is answered: the URCap socket.
 - [ ] B7: height of the bottom row's token centre (still derived).
 - [ ] B13: photos of the board from the robot side and from above.
 
