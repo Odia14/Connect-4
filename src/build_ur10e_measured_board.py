@@ -56,6 +56,29 @@ change("right_frame",
        [width/2 - side_half, 0, 0],
        [side_half, 0.0045, height/2])
 
+
+# Add internal guides to the two outermost channels.
+# The 31 mm clear opening leaves 0.34 mm per side
+# for a perfectly centered 30.32 mm token.
+#
+# These fill the 6 mm lateral gaps between the
+# original outer frame and the correct channel boundary.
+for label, sign in (("left", -1), ("right", 1)):
+    guide_inner_face = 3 * pitch + 0.0155
+    guide_half_width = 0.003
+    guide_center = sign * (
+        guide_inner_face + guide_half_width
+    )
+
+    ET.SubElement(
+        board, "geom",
+        name=f"{label}_inner_guide",
+        type="box",
+        pos=f"{guide_center:.7f} 0 0",
+        size=f"{guide_half_width:.7f} 0.0045 {height/2:.7f}",
+        rgba="0.05 0.20 0.65 1"
+    )
+
 # Bottom support: top surface just below bottom chip.
 bottom_center = -2.5 * row_pitch
 floor_top = bottom_center - radius
