@@ -57,6 +57,28 @@ def plan_times(start, waypoints):
     return times
 
 
+def split_steps(start, waypoints, labels, max_step, margin=0.8):
+    """Break any step above max_step into equal sub-steps on the same line.
+
+    The pose generator collision-checks the straight joint-space line between
+    two planned poses, so the extra waypoints sit on that checked line and
+    the path is unchanged. Only use it where `start` is a planned pose, never
+    for a start read from the live robot (check_steps must refuse that).
+    """
+    out_wp, out_lab, prev = [], [], start
+    for wp, label in zip(waypoints, labels):
+        biggest = max(abs(b - a) for a, b in zip(prev, wp))
+        parts = max(1, math.ceil(biggest / (margin * max_step)))
+        for k in range(1, parts):
+            f = k / parts
+            out_wp.append([a + f * (b - a) for a, b in zip(prev, wp)])
+            out_lab.append(f'{label} {k}/{parts}')
+        out_wp.append(list(wp))
+        out_lab.append(label)
+        prev = wp
+    return out_wp, out_lab
+
+
 def check_steps(start, waypoints, labels, max_step):
     """Error strings for every joint step above max_step; [] means accepted."""
     errors, prev, prev_label = [], start, 'start'

@@ -110,11 +110,20 @@ class Mover(Node):
             self.load(name), start, float(self.param('pan_offset')))
 
     # ---- motion ---------------------------------------------------------
-    def go(self, label, targets, start=None):
-        """Move through `targets` (list of (label, q)); True if completed."""
+    def go(self, label, targets, start=None, split=False):
+        """Move through `targets` (list of (label, q)); True if completed.
+
+        `split` breaks a step above max_step into sub-steps on the same
+        straight joint-space line. Pass it only when `start` is a planned
+        pose that the generator already checked; a start read from the live
+        robot must stay under the limit or the move is refused.
+        """
         start = list(start) if start is not None else self.wait_for_state()
         labels = [t[0] for t in targets]
         waypoints = [t[1] for t in targets]
+        if split:
+            waypoints, labels = plan.split_steps(
+                start, waypoints, labels, float(self.param('max_step')))
         errors = plan.check_limits(waypoints, labels)
         errors += plan.check_steps(
             start, waypoints, labels, float(self.param('max_step')))
@@ -231,11 +240,16 @@ class Mover(Node):
             ('back', [('pregrasp', pre)]),
         ]
         position = start
+        first = True
         for label, targets in steps:
             if targets is None:
                 ok = self.gripper('close' if label == 'GRIP' else 'open')
             else:
-                ok = self.go(label, targets, start=position)
+                # the first step starts from the live robot and must pass the
+                # step guard as it is; later steps start at planned poses
+                ok = self.go(label, targets, start=position,
+                             split=not first)
+                first = False
                 position = list(targets[-1][1])
             if not ok:
                 return False
