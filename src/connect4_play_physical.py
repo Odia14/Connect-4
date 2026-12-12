@@ -12,12 +12,6 @@ from connect4_physical_controller import PhysicalConnect4Controller
 RED = [0.9, 0.1, 0.1, 1.0]
 YELLOW = [1.0, 0.85, 0.0, 1.0]
 
-X_CENTER = -0.435
-SPACING = 0.045
-RELEASE_Z = 1.315
-BOTTOM_Z = 1.038
-ROW_SPACING = 0.040
-
 
 def winner_of(game):
     result = game.winner
@@ -38,9 +32,10 @@ def human_drop(robot, column, row):
     piece = robot.pool[robot.next_piece]
     q, v, gid = piece["q"], piece["v"], piece["geom"]
 
-    x = X_CENTER + (column - 1) * SPACING
+    board = robot.board
+    x = board.column_x(column)
 
-    robot.d.qpos[q:q+3] = [x, 0.0, RELEASE_Z]
+    robot.d.qpos[q:q+3] = [x, board.y, board.drop_z]
     robot.d.qpos[q+3:q+7] = robot.token_start[3:7]
     robot.d.qvel[v:v+6] = 0
 
@@ -55,7 +50,7 @@ def human_drop(robot, column, row):
 
     pos = robot.d.geom_xpos[gid].copy()
     speed = np.linalg.norm(robot.d.qvel[v:v+3])
-    expected_z = BOTTOM_Z + row * ROW_SPACING
+    expected_z = board.row_z(row)
 
     print(
         f"Human physical token: {np.round(pos, 5)} "

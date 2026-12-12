@@ -8,14 +8,23 @@ import mujoco
 import numpy as np
 
 from connect4_robot_controller import Connect4RobotController
+from measured_board import MeasuredBoard
+
+# Measured physical board + V3 token holder.
+# Poses come from src/generate_measured_poses.py.
+MODEL = "models/connect4_ur10e_v3_holder.xml"
+POSE_DIR = "results/measured"
 
 
 class PhysicalConnect4Controller(Connect4RobotController):
-    def __init__(self, viewer=None):
+    def __init__(self, viewer=None, model_path=MODEL,
+                 pose_dir=POSE_DIR):
         super().__init__(
-            model_path="models/connect4_ur10e_physical_game.xml",
+            model_path=model_path,
             viewer=viewer,
+            pose_dir=pose_dir,
         )
+        self.board = MeasuredBoard(self.m, self.d)
 
         self.m.opt.timestep = 0.0002
         self.m.opt.iterations = 200
@@ -104,10 +113,10 @@ class PhysicalConnect4Controller(Connect4RobotController):
 
         q_board = self.poses[(column, "hover")]
         q_aligned = np.load(
-            f"results/column{column}_aligned_hover_q.npy"
+            f"{self.pose_dir}/column{column}_aligned_hover_q.npy"
         )
         q_release = np.load(
-            f"results/column{column}_release_q.npy"
+            f"{self.pose_dir}/column{column}_release_q.npy"
         )
 
         zero = np.zeros(6)
@@ -160,8 +169,8 @@ class PhysicalConnect4Controller(Connect4RobotController):
             self.d.qvel[piece["v"]:piece["v"]+3]
         )
 
-        expected_x = -0.435 + (column-1)*0.045
-        expected_z = 1.038 + row*0.040
+        expected_x = self.board.column_x(column)
+        expected_z = self.board.row_z(row)
 
         print("\n=== PHYSICAL PLACEMENT CHECK ===")
         print("Final position:", np.round(pos, 5))
@@ -173,7 +182,7 @@ class PhysicalConnect4Controller(Connect4RobotController):
 
         success = (
             abs(pos[0]-expected_x) < 0.005
-            and abs(pos[1]) < 0.004
+            and abs(pos[1]-self.board.y) < 0.004
             and abs(pos[2]-expected_z) < 0.008
             and speed < 0.02
             and contacts_with_piece > 0

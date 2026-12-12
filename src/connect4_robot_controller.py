@@ -20,7 +20,9 @@ class Connect4RobotController:
         self,
         model_path="models/connect4_ur10e_persistent_game.xml",
         viewer=None,
+        pose_dir="results",
     ):
+        self.pose_dir = pose_dir
         self.m = mujoco.MjModel.from_xml_path(model_path)
         self.m.opt.timestep = 0.0005
         self.m.opt.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
@@ -30,10 +32,10 @@ class Connect4RobotController:
         configure_dynamics(self.m, self.d, self.arm)
 
         self.viewer = viewer
-        self.q_pre = np.load("results/pickup_edge_pregrasp_q.npy")
-        self.q_grasp = np.load("results/pickup_edge_grasp_q.npy")
-        self.q_via = np.load("results/transport_waypoint_q.npy")
-        self.poses = load_poses("results/reach_sweep.csv")
+        self.q_pre = np.load(f"{pose_dir}/pickup_edge_pregrasp_q.npy")
+        self.q_grasp = np.load(f"{pose_dir}/pickup_edge_grasp_q.npy")
+        self.q_via = np.load(f"{pose_dir}/transport_waypoint_q.npy")
+        self.poses = load_poses(f"{pose_dir}/reach_sweep.csv")
 
         self.site = self.m.site("grasp_site").id
         self.joint = self.m.joint("red_token_freejoint")
