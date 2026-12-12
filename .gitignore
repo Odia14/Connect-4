@@ -13,3 +13,8 @@ results/*.csv
 
 # Third-party dependencies
 external/
+
+# ROS 2 workspace build output
+ros_ws/build/
+ros_ws/install/
+ros_ws/log/

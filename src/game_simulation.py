@@ -18,7 +18,7 @@ import mujoco.viewer
 from game_engine import Connect4, HUMAN, ROBOT, best_robot_move
 from robot_common import Arm, HOME
 
-MODEL = "models/connect4_ur10e_game.xml"
+MODEL = "models/connect4_ur12e_game.xml"
 AI_DEPTH = 4
 
 model = mujoco.MjModel.from_xml_path(MODEL)
@@ -26,7 +26,7 @@ data = mujoco.MjData(model)
 
 game = Connect4()
 
-# Position the UR10e at HOME.
+# Position the UR12e at HOME.
 Arm(model).set_q(data, HOME)
 mujoco.mj_forward(model, data)
 
