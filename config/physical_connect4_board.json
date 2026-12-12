@@ -1,0 +1,36 @@
+{
+  "units": "mm",
+  "token": {
+    "diameter": 30.32,
+    "thickness": 5.1
+  },
+  "board": {
+    "grid_width": 253,
+    "grid_height": 212,
+    "grid_thickness": 9,
+    "column_spacing": 33,
+    "row_spacing": 33,
+    "columns": 7,
+    "rows": 6,
+    "top_entry_height_from_table": 243,
+    "top_slot_length": 31,
+    "top_slot_gap": 8,
+    "base_width": 256,
+    "base_depth": 252,
+    "base_height": 23
+  },
+  "holder_v2": {
+    "base_length": 80,
+    "base_width": 60,
+    "base_thickness": 8,
+    "slot_length": 24,
+    "slot_width": 5.5,
+    "slot_depth": 5
+  },
+  "column_centers_x": [
+    -99, -66, -33, 0, 33, 66, 99
+  ],
+  "row_centers_z_from_grid_center": [
+    -82.5, -49.5, -16.5, 16.5, 49.5, 82.5
+  ]
+}
