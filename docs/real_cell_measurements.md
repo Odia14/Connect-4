@@ -27,18 +27,18 @@ Units: millimetres. The sim value is in brackets after the description.
 | A2 (R) | Table top size: length x width | 1200 x 700 | 1825 x 760|
 | A3 (R) | Origin position on the table: distance to the table edge **away from** the board, and to the edge **toward** the board; also distance to the front and back edges | 280 away, 920 toward, centred on the width | 605 away, 1220 toward,centred on the width|
 | A4 (R) | Is the robot base bolted/clamped to the table, or free-standing on the floor? | table-mounted | table-mounted|
-| A5 (R) | Direction the arm points when **shoulder_pan = 0**: toward the board, away from it, or sideways (left/right looking from behind the robot). Read it from the pendant's Move tab, Joint position, only at Home, no jogging needed | sim frame is rotated 180 deg from ROS | |
+| A5 (R) | Direction the arm points when **shoulder_pan = 0**: toward the board, away from it, or sideways (left/right looking from behind the robot). Read it from the pendant's Move tab, Joint position, only at Home, no jogging needed | sim frame is rotated 180 deg from ROS | ASSUMED, not measured: the sim now turns the robot so pan = 0 points toward the board (Home faces the board, joint angles equal the real ones). Confirm on the pendant, or tell me the real direction |
 | A6 (N) | Nearest wall or fixed obstacle to the robot, and its distance | none | none|
 
 ## B. Board (the Connect-4 frame)
 
 | # | What | Sim assumes | Your value |
 |---|------|-------------|------------|
-| B1 (R) | Horizontal distance, origin to **column 1** slot centre, along the table | 755 | 1030|
-| B2 (R) | Same for **column 7** | 485 | 820 |
-| B3 (R) | Sideways offset of the slot line from the origin (0 = directly in line) | 0 | 0|
+| B1 (R) | Horizontal distance, origin to **column 1** slot centre, along the table | 755 | **about 1084** (slot 4 centre 980 mm from the base axis, from the touch-off of a held token against both dividers of column 4 on 2026-12-12, +/-3 mm; column 1 is 3 pitches farther; the hand-centred joint-state readings over slots 1 and 7 agree to under 3 mm; ruler value was 1030) |
+| B2 (R) | Same for **column 7** | 485 | **about 876** (same source; ruler value was 820) |
+| B3 (R) | Sideways offset of the slot line from the origin (0 = directly in line) | 0 | **about 11 to the left** looking at the board (slot-4 touch-off midpoint, +/-3 mm; ruler value was 0) |
 | B4 (R) | Which way do the columns run: column 1 is nearest to or farthest from the robot? | col 1 farthest, col 7 nearest | col 1 farthest, col 7 nearest|
-| B5 (R) | Column spacing (centre to centre) | 45 | **35** (measured) |
+| B5 (R) | Column spacing (centre to centre) | 45 | **34.67** (calipers, left wall of column 3 to left wall of column 4) |
 | B6 (R) | Height of the **top of the board** above the table top | 545 | **243** (measured: top entry height above tabletop) |
 | B7 (R) | Height of the **bottom row's token centre** above the table top | 288 | about 46 (derived: 23 base + 7 margin + 16.5; please confirm) |
 | B8 (R) | Row spacing (centre to centre) | 40 | **35** (measured) |
@@ -57,8 +57,8 @@ Units: millimetres. The sim value is in brackets after the description.
 | C1 (R) | Token diameter | 40 | 30.32|
 | C2 (R) | Token thickness | 8 | 5.1|
 | C3 (R) | Token mass (one) | 10 g | 10|
-| C4 (R) | Pickup spot: horizontal distance from origin, toward the board | 370 | 320|
-| C5 (R) | Pickup spot: sideways offset (left or right of the line to the board) | 200 | 200|
+| C4 (R) | Pickup spot: horizontal distance from origin, toward the board | 370 | 655 (from the robot's joint states above the token, 2026-12-12; ruler value was 320, holder may have moved) |
+| C5 (R) | Pickup spot: sideways offset (left or right of the line to the board) | 200 | 341 to the LEFT looking at the board (from joint states; ruler value was 200) |
 | C6 (R) | Token resting height above the table (centre) | 33 | |
 | C7 (R) | How are tokens presented: lying flat, standing on edge, stacked, in a holder? | one token in a holder | one token in a holder|
 | C8 (R) | Do you need to pick several tokens in turn? Where does the next one come from? | single | single|
@@ -70,7 +70,7 @@ Units: millimetres. The sim value is in brackets after the description.
 | D1 (R) | Gripper opening that grips the token (edge grip) | token 40, max opening 50 | |
 | D2 (R) | Does a token slip with the gripper's low force setting? | n/a | |
 | D3 (R) | Camera and cable positions on the gripper (side, how far they stick out) | not modelled | |
-| D4 (N) | Tool centre point offset set on the pendant (Installation, read only) | 150 beyond flange in my tool site | |
+| D4 (N) | Tool centre point offset set on the pendant (Installation, read only) | 150 beyond flange in my tool site | **Looks like 0 (the pendant reports the flange).** The robot's own TCP pose (ROS `/tcp_pose_broadcaster/pose`) equals the wrist-3 frame plus 115.6 mm along the tool axis, i.e. the UR flange (d6 = 116.55 mm), to under 1 mm. Please still confirm on the pendant (Installation > TCP) that the offset is 0. Ruler, 2026-12-12: **flange face to the bottom of the fingertips is about 168 mm** (+-3). The sim now uses 168 (it used 130 before, which would have put the real fingertips about 13 mm into the table at the pickup). |
 | D5 (N) | Does the gripper activate and open/close from the pendant (UR+)? | n/a | |
 
 ## E. Clearance and no-go zones

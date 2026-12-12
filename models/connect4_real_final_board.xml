@@ -69,7 +69,7 @@
   </asset>
   <worldbody>
     <frame name="robot_mount" pos="0.32 0 0.8100">
-      <body name="base" quat="0 0 0 -1" childclass="ur10e">
+      <body name="base" quat="1 0 0 0" childclass="ur10e">
         <inertial mass="4" pos="0 0 0" diaginertia="0.00610633089 0.00610633089 0.01125" />
         <geom mesh="base_0" material="black" class="visual" />
         <geom mesh="base_1" material="jointgray" class="visual" />
@@ -118,9 +118,9 @@
                     <joint name="wrist_3_joint" class="size2" />
                     <geom material="linkgray" mesh="wrist3" class="visual" />
                     <geom class="eef_collision" pos="0 0.097 0" quat="1 1 0 0" size="0.046 0.02" />
-                    <site name="attachment_site" pos="0 0.1 0" quat="-1 1 0 0" />
-                    <site name="tool_site" pos="0.000000 0.250000 0.000000" quat="-1 1 0 0" size="0.01" rgba="1 0 0 1" />
-                    <body name="hande" pos="0 0.1 0" quat="-1 1 0 0">
+                    <site name="attachment_site" pos="0.000000 0.116550 0.000000" quat="-1 1 0 0" />
+                    <site name="tool_site" pos="0.000000 0.304550 0.000000" quat="-1 1 0 0" size="0.01" rgba="1 0 0 1" />
+                    <body name="hande" pos="0.000000 0.154550 0.000000" quat="-1 1 0 0">
                       <geom name="hande_housing" type="cylinder" pos="0 0 0.0495" size="0.033 0.0495" mass="1.25" rgba="0.18 0.20 0.23 1" />
                       <body name="hande_left_finger" pos="-0.035 0 0.115">
                         <joint name="hande_left_joint" type="slide" axis="1 0 0" limited="true" range="0 0.025" damping="5" />
@@ -149,74 +149,74 @@
     <geom name="front_right_leg" type="box" pos="0.8650 -0.3200 0.3800" size="0.025 0.025 0.3800" material="metal" />
     <geom name="back_left_leg" type="box" pos="-0.8400 0.3200 0.3800" size="0.025 0.025 0.3800" material="metal" />
     <geom name="back_right_leg" type="box" pos="0.8650 0.3200 0.3800" size="0.025 0.025 0.3800" material="metal" />
-    <frame name="board_mount" pos="-0.605000 0.000000 0.810000">
+    <frame name="board_mount" pos="-0.659500 -0.010900 0.810000">
       <body name="connect4_board" pos="0 0 0.123500">
         <geom name="base_block" type="box" pos="0.000000 0.000000 -0.110500" size="0.130500 0.130000 0.013000" rgba="0.02 0.18 0.55 1" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
-        <geom name="slot_floor" type="box" pos="0.000000 0.000000 -0.092830" size="0.122500 0.004000 0.004670" rgba="0.08 0.12 0.20 1" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
-        <geom name="left_frame" type="box" pos="-0.125000 0.000000 0.011000" size="0.002500 0.006500 0.108500" rgba="0.02 0.18 0.55 1" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
-        <geom name="right_frame" type="box" pos="0.125000 0.000000 0.011000" size="0.002500 0.006500 0.108500" rgba="0.02 0.18 0.55 1" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
-        <geom name="column_divider_0" type="box" pos="-0.087500 0.000000 0.011000" size="0.000500 0.004000 0.108500" rgba="0.2 0.4 0.8 0.8" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
-        <geom name="column_divider_1" type="box" pos="-0.052500 0.000000 0.011000" size="0.000500 0.004000 0.108500" rgba="0.2 0.4 0.8 0.8" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
-        <geom name="column_divider_2" type="box" pos="-0.017500 0.000000 0.011000" size="0.000500 0.004000 0.108500" rgba="0.2 0.4 0.8 0.8" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
-        <geom name="column_divider_3" type="box" pos="0.017500 0.000000 0.011000" size="0.000500 0.004000 0.108500" rgba="0.2 0.4 0.8 0.8" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
-        <geom name="column_divider_4" type="box" pos="0.052500 0.000000 0.011000" size="0.000500 0.004000 0.108500" rgba="0.2 0.4 0.8 0.8" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
-        <geom name="column_divider_5" type="box" pos="0.087500 0.000000 0.011000" size="0.000500 0.004000 0.108500" rgba="0.2 0.4 0.8 0.8" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
+        <geom name="slot_floor" type="box" pos="0.000000 0.000000 -0.092830" size="0.121345 0.004000 0.004670" rgba="0.08 0.12 0.20 1" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
+        <geom name="left_frame" type="box" pos="-0.124422 0.000000 0.011000" size="0.003078 0.006500 0.108500" rgba="0.02 0.18 0.55 1" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
+        <geom name="right_frame" type="box" pos="0.124422 0.000000 0.011000" size="0.003078 0.006500 0.108500" rgba="0.02 0.18 0.55 1" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
+        <geom name="column_divider_0" type="box" pos="-0.086675 0.000000 0.011000" size="0.000500 0.004000 0.108500" rgba="0.2 0.4 0.8 0.8" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
+        <geom name="column_divider_1" type="box" pos="-0.052005 0.000000 0.011000" size="0.000500 0.004000 0.108500" rgba="0.2 0.4 0.8 0.8" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
+        <geom name="column_divider_2" type="box" pos="-0.017335 0.000000 0.011000" size="0.000500 0.004000 0.108500" rgba="0.2 0.4 0.8 0.8" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
+        <geom name="column_divider_3" type="box" pos="0.017335 0.000000 0.011000" size="0.000500 0.004000 0.108500" rgba="0.2 0.4 0.8 0.8" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
+        <geom name="column_divider_4" type="box" pos="0.052005 0.000000 0.011000" size="0.000500 0.004000 0.108500" rgba="0.2 0.4 0.8 0.8" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
+        <geom name="column_divider_5" type="box" pos="0.086675 0.000000 0.011000" size="0.000500 0.004000 0.108500" rgba="0.2 0.4 0.8 0.8" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
         <geom name="channel_front" type="box" pos="0.000000 -0.005250 0.011000" size="0.127500 0.001250 0.108500" rgba="0.2 0.5 0.9 0.18" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
         <geom name="channel_back" type="box" pos="0.000000 0.005250 0.011000" size="0.127500 0.001250 0.108500" rgba="0.2 0.5 0.9 0.18" contype="1" conaffinity="1" solref="0.004 1" solimp="0.95 0.99 0.001" friction="1 0.005 0.0001" />
-        <geom name="game_token_r0_c0" type="cylinder" pos="-0.105000 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r0_c1" type="cylinder" pos="-0.070000 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r0_c2" type="cylinder" pos="-0.035000 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r0_c0" type="cylinder" pos="-0.104010 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r0_c1" type="cylinder" pos="-0.069340 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r0_c2" type="cylinder" pos="-0.034670 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
         <geom name="game_token_r0_c3" type="cylinder" pos="0.000000 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r0_c4" type="cylinder" pos="0.035000 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r0_c5" type="cylinder" pos="0.070000 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r0_c6" type="cylinder" pos="0.105000 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r1_c0" type="cylinder" pos="-0.105000 0.000000 -0.038000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r1_c1" type="cylinder" pos="-0.070000 0.000000 -0.038000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r1_c2" type="cylinder" pos="-0.035000 0.000000 -0.038000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r1_c3" type="cylinder" pos="0.000000 0.000000 -0.038000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r1_c4" type="cylinder" pos="0.035000 0.000000 -0.038000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r1_c5" type="cylinder" pos="0.070000 0.000000 -0.038000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r1_c6" type="cylinder" pos="0.105000 0.000000 -0.038000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r2_c0" type="cylinder" pos="-0.105000 0.000000 -0.003000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r2_c1" type="cylinder" pos="-0.070000 0.000000 -0.003000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r2_c2" type="cylinder" pos="-0.035000 0.000000 -0.003000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r2_c3" type="cylinder" pos="0.000000 0.000000 -0.003000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r2_c4" type="cylinder" pos="0.035000 0.000000 -0.003000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r2_c5" type="cylinder" pos="0.070000 0.000000 -0.003000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r2_c6" type="cylinder" pos="0.105000 0.000000 -0.003000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r3_c0" type="cylinder" pos="-0.105000 0.000000 0.032000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r3_c1" type="cylinder" pos="-0.070000 0.000000 0.032000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r3_c2" type="cylinder" pos="-0.035000 0.000000 0.032000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r3_c3" type="cylinder" pos="0.000000 0.000000 0.032000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r3_c4" type="cylinder" pos="0.035000 0.000000 0.032000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r3_c5" type="cylinder" pos="0.070000 0.000000 0.032000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r3_c6" type="cylinder" pos="0.105000 0.000000 0.032000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r4_c0" type="cylinder" pos="-0.105000 0.000000 0.067000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r4_c1" type="cylinder" pos="-0.070000 0.000000 0.067000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r4_c2" type="cylinder" pos="-0.035000 0.000000 0.067000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r4_c3" type="cylinder" pos="0.000000 0.000000 0.067000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r4_c4" type="cylinder" pos="0.035000 0.000000 0.067000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r4_c5" type="cylinder" pos="0.070000 0.000000 0.067000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r4_c6" type="cylinder" pos="0.105000 0.000000 0.067000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r5_c0" type="cylinder" pos="-0.105000 0.000000 0.102000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r5_c1" type="cylinder" pos="-0.070000 0.000000 0.102000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r5_c2" type="cylinder" pos="-0.035000 0.000000 0.102000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r5_c3" type="cylinder" pos="0.000000 0.000000 0.102000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r5_c4" type="cylinder" pos="0.035000 0.000000 0.102000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r5_c5" type="cylinder" pos="0.070000 0.000000 0.102000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <geom name="game_token_r5_c6" type="cylinder" pos="0.105000 0.000000 0.102000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
-        <body name="column_reference_origin" pos="-0.105000 0 0.149500">
-          <replicate count="7" sep="_" offset="0.035000 0 0">
+        <geom name="game_token_r0_c4" type="cylinder" pos="0.034670 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r0_c5" type="cylinder" pos="0.069340 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r0_c6" type="cylinder" pos="0.104010 0.000000 -0.073000" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r1_c0" type="cylinder" pos="-0.104010 0.000000 -0.038330" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r1_c1" type="cylinder" pos="-0.069340 0.000000 -0.038330" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r1_c2" type="cylinder" pos="-0.034670 0.000000 -0.038330" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r1_c3" type="cylinder" pos="0.000000 0.000000 -0.038330" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r1_c4" type="cylinder" pos="0.034670 0.000000 -0.038330" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r1_c5" type="cylinder" pos="0.069340 0.000000 -0.038330" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r1_c6" type="cylinder" pos="0.104010 0.000000 -0.038330" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r2_c0" type="cylinder" pos="-0.104010 0.000000 -0.003660" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r2_c1" type="cylinder" pos="-0.069340 0.000000 -0.003660" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r2_c2" type="cylinder" pos="-0.034670 0.000000 -0.003660" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r2_c3" type="cylinder" pos="0.000000 0.000000 -0.003660" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r2_c4" type="cylinder" pos="0.034670 0.000000 -0.003660" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r2_c5" type="cylinder" pos="0.069340 0.000000 -0.003660" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r2_c6" type="cylinder" pos="0.104010 0.000000 -0.003660" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r3_c0" type="cylinder" pos="-0.104010 0.000000 0.031010" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r3_c1" type="cylinder" pos="-0.069340 0.000000 0.031010" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r3_c2" type="cylinder" pos="-0.034670 0.000000 0.031010" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r3_c3" type="cylinder" pos="0.000000 0.000000 0.031010" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r3_c4" type="cylinder" pos="0.034670 0.000000 0.031010" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r3_c5" type="cylinder" pos="0.069340 0.000000 0.031010" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r3_c6" type="cylinder" pos="0.104010 0.000000 0.031010" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r4_c0" type="cylinder" pos="-0.104010 0.000000 0.065680" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r4_c1" type="cylinder" pos="-0.069340 0.000000 0.065680" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r4_c2" type="cylinder" pos="-0.034670 0.000000 0.065680" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r4_c3" type="cylinder" pos="0.000000 0.000000 0.065680" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r4_c4" type="cylinder" pos="0.034670 0.000000 0.065680" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r4_c5" type="cylinder" pos="0.069340 0.000000 0.065680" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r4_c6" type="cylinder" pos="0.104010 0.000000 0.065680" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r5_c0" type="cylinder" pos="-0.104010 0.000000 0.100350" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r5_c1" type="cylinder" pos="-0.069340 0.000000 0.100350" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r5_c2" type="cylinder" pos="-0.034670 0.000000 0.100350" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r5_c3" type="cylinder" pos="0.000000 0.000000 0.100350" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r5_c4" type="cylinder" pos="0.034670 0.000000 0.100350" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r5_c5" type="cylinder" pos="0.069340 0.000000 0.100350" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <geom name="game_token_r5_c6" type="cylinder" pos="0.104010 0.000000 0.100350" size="0.014660 0.002550" rgba="0.9 0.1 0.1 0" contype="0" conaffinity="0" euler="90 0 0" mass="0" group="2" />
+        <body name="column_reference_origin" pos="-0.104010 0 0.149500">
+          <replicate count="7" sep="_" offset="0.034670 0 0">
             <site name="column_target" type="sphere" size="0.004" rgba="0 1 0 1" />
           </replicate>
         </body>
       </body>
     </frame>
-    <body name="red_token" pos="0.0 -0.2 0.837160">
+    <body name="red_token" pos="-0.3343 -0.3366 0.837160">
       <geom name="red_token_geom" type="cylinder" size="0.015160 0.002550" quat="0.70710678 0.70710678 0 0" rgba="0.9 0.1 0.08 1" contype="1" conaffinity="1" mass="0.01" friction="0.8 0.005 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" />
       <freejoint name="red_token_freejoint" />
     </body>
-    <body name="token_holder" pos="0.0 -0.2 0.81">
+    <body name="token_holder" pos="-0.3343 -0.3366 0.81">
       <geom name="holder_base" type="box" pos="0 0 0.006" size="0.027 0.020 0.006" rgba="0.25 0.25 0.28 1" />
       <geom name="holder_front" type="box" pos="0 -0.006550 0.016000" size="0.027 0.003 0.004" rgba="0.25 0.25 0.28 1" />
       <geom name="holder_back" type="box" pos="0 0.006550 0.016000" size="0.027 0.003 0.004" rgba="0.25 0.25 0.28 1" />

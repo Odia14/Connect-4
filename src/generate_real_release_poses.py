@@ -5,8 +5,14 @@ scene built by src/build_real_cell_scene.py, so it follows the sheet values
 automatically. Writes to results_real/, never to results/ (those poses are
 for the old simulated board).
 
-    ARM=ur10e PYTHONPATH=src python src/generate_real_release_poses.py \
+    PYTHONPATH=src python src/generate_real_release_poses.py \
         [--model models/connect4_real_final_board.xml] [--out results_real]
+
+The scenes are in the REAL UR12e joint convention (base turned so pan = 0
+points at the board, see build_real_cell_scene.face_board), so the angles
+saved here are the real robot's joint angles: no pan offset. Do not set
+ARM=ur10e. Among all converged solutions the one nearest the real Home pose
+is kept, so every pose is a short move from Home on the same arm branch.
 
 Method (same idea as generate_column_release_poses.py, without its sim
 constants):
@@ -133,9 +139,9 @@ def main():
     ap.add_argument("--out", default="results_real")
     ap.add_argument("--seeds", type=int, default=60)
     a = ap.parse_args()
-    if os.environ.get("ARM", "").lower() != "ur10e":
-        raise SystemExit("run with ARM=ur10e: these scenes use the UR10e "
-                         "pan-zero frame (see regenerate_results.sh)")
+    if os.environ.get("ARM", "").lower() == "ur10e":
+        raise SystemExit("unset ARM: the real-cell scenes use the real UR12e "
+                         "joint convention and Home pose")
     out = Path(a.out)
     out.mkdir(exist_ok=True)
     S = Solver(a.model)
@@ -204,11 +210,9 @@ def main():
             if not good:
                 continue
             sig = min(S.quality(p)[0] for p in path)
-            key = (bool(hits), np.linalg.norm(qh - prev), -sig)
+            key = (bool(hits), np.linalg.norm(qh - HOME), -sig)
             if best is None or key < best[0]:
                 best = (key, qh, q, hits, path)
-            if not hits:
-                break
         if best is None:
             print(f"{col:3d}  NO SOLUTION")
             rows.append([col, "", "", "", "", "", "no solution"])
@@ -235,18 +239,17 @@ def main():
             np.save(out / f"column{col}_release_q.npy", qr)
             prev = qh
 
-    # ---- pickup poses, on the same arm branch as the columns ----------
+    # ---- pickup poses, on the arm branch nearest the real Home pose ----
     hovers = {c: np.load(out / f"column{c}_aligned_hover_q.npy")
               for c in range(1, 8)
               if (out / f"column{c}_aligned_hover_q.npy").exists()}
     if not hovers:
         raise SystemExit("no column passed, cannot choose a pickup branch")
-    ref = hovers.get(4, next(iter(hovers.values())))
     q_pre = None
-    for s0 in [ref] + seeds:
+    for s0 in seeds:
         q, ok = S.ik(grasp_pos + [0, 0, HOVER], s0)
         if ok and (q_pre is None
-                   or np.linalg.norm(q - ref) < np.linalg.norm(q_pre - ref)):
+                   or np.linalg.norm(q - HOME) < np.linalg.norm(q_pre - HOME)):
             q_pre = q
     if q_pre is None:
         raise SystemExit("no pregrasp pose on the column branch")

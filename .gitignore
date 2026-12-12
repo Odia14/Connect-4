@@ -20,3 +20,6 @@ external/
 ros_ws/build/
 ros_ws/install/
 ros_ws/log/
+
+# Third-party Hand-E description copied from ~/kite (upstream: https://github.com/macmacal/robotiq_hande_description, Apache-2.0)
+ros_ws/src/robotiq_hande_description/

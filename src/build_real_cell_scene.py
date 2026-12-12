@@ -31,7 +31,7 @@ import xml.etree.ElementTree as ET
 MM = 1e-3
 TOKEN_D = 30.32 * MM          # C1
 TOKEN_T = 5.1 * MM            # C2
-PITCH = 35 * MM               # B5 column spacing, B8 row spacing
+PITCH = 34.67 * MM            # B5 (calipers, left wall col 3 to left wall col 4); also used for rows (B8)
 ENTRY_Z = 243 * MM            # B6 top entry above table
 ROW0_Z = (26 + 7 + 35 / 2) * MM   # B7 hole centre: base 26 + 7 margin + pitch/2 (derived, confirm)
 SLOT_W = 35 * MM              # B9 opening width (equals the pitch)
@@ -66,21 +66,42 @@ assert abs(A3_AWAY + A3_TOWARD - TABLE_LEN) < 1e-9
 # board side is -x, so the away edge is at +x
 TABLE_CENTER_XY = (ROBOT_X + A3_AWAY - TABLE_LEN / 2, 0.0)
 TOKEN_MASS_KG = 0.010               # C3
-# C4 = 320 mm toward the board, C5 = 200 mm sideways. The sheet does not
-# say left or right, so the sim's side (-y) is kept.
-PICKUP_XY = (ROBOT_X - 320 * MM, -200 * MM)
+# Pickup spot from the real robot's joint states with the gripper held above
+# the token (2026-12-12, forward kinematics in this scene): 655 mm toward the
+# board and 341 mm to the LEFT of the base axis, looking at the board. The
+# sheet's ruler values C4 = 320 / C5 = 200 disagree; the holder may have been
+# moved. Tool tilt was 3.1 deg, so allow a few mm. Re-derived with the
+# 116.55 mm flange and 168 mm fingertips (xy moved by about 2 mm).
+PICKUP_XY = (-0.3343, -0.3366)
 HOLDER_BASE_H = 0.012               # holder base height, sim value
 
-# ---- board position (B1 to B4, measured) -------------------------------
-# Distances are along the table from the robot base axis. Column 1 is the
-# farthest (B4), so the board lies toward -x (the toward side of the scene)
-# and B3 = 0 puts the slot line directly in line with the base.
-B1_COL1 = 1030 * MM
-B2_COL7 = 820 * MM
-B3_SIDE = 0.0
-# B1 - B2 = 210 mm = 6 gaps x 35 mm (B5), so the readings agree.
-BOARD_DIST = (B1_COL1 + B2_COL7) / 2
-BOARD_MOUNT_XY = (ROBOT_X - BOARD_DIST, B3_SIDE)
+# ---- board position (from the real robot, 2026-12-12) --------------------
+# The ruler values B1 = 1030 / B2 = 820 / B3 = 0 disagreed with the robot.
+# The gripper was centred by eye on slot 1 and then slot 7 and the real
+# joint states were read. Forward kinematics in this scene puts the fingertip
+# centre at (-0.7612, -0.0154) over slot 1 (1081 mm from the base axis, tool
+# tilt 1.5 deg) and (-0.5620, -0.0065) over slot 7 (882 mm, tilt 3.2 deg).
+# Those are 199.3 mm apart, but 6 gaps x 34.67 mm = 208.0 mm, so the two hand
+# placements disagree by ~9 mm: about +-4 mm of centring error at each end.
+# The board centre is therefore the MIDPOINT of the two readings, with the
+# measured pitch, no twist (the 9 mm sideways difference is the same size as
+# the centring error, so it does not show a real twist). Column 1 is the
+# farthest (B4). Expect +-4 mm of position error here until it is calibrated
+# by touching a held token against the slot walls.
+COL1_XY = (-0.7613, -0.0163)        # re-derived with the 168 mm fingertips
+COL7_XY = (-0.5628, -0.0090)
+# Slot-4 touch-off (2026-12-12, token held IN the slot gap, tool corrected to
+# flange 116.55 + fingertips 168 mm): touching the LEFT divider of column 4
+# put the fingertips at (-0.6644, -0.0107), the RIGHT divider at
+# (-0.6546, -0.0111), 252-254 mm above the table. The midpoint is the slot-4
+# centre and is what the board is mounted on. It agrees with the
+# hand-centred slot 1 / slot 7 midpoint to under 3 mm. The two touches are 9.9 mm apart along
+# the row, a little more than the ~3.4 mm of token play in a 33.67 mm
+# opening, so treat this as +-3 mm until the Nivii-supervised drop test.
+TOUCH4_LEFT_XY = (-0.6644, -0.0107)
+TOUCH4_RIGHT_XY = (-0.6546, -0.0111)
+BOARD_MOUNT_XY = ((TOUCH4_LEFT_XY[0] + TOUCH4_RIGHT_XY[0]) / 2,
+                  (TOUCH4_LEFT_XY[1] + TOUCH4_RIGHT_XY[1]) / 2)
 
 # ---- derived ------------------------------------------------------------
 GRID_TOP = BASE_H + GRID_H                     # 221 mm above table
@@ -114,6 +135,57 @@ def geom(parent, name, typ, pos, size, rgba, solid=True, **extra):
         attrs.update(contype="0", conaffinity="0")
     attrs.update({k: str(v) for k, v in extra.items()})
     return ET.SubElement(parent, "geom", attrs)
+
+
+def face_board(root):
+    """Turn the robot 180 deg about its vertical axis.
+
+    The UR12e scenes carry the Menagerie base orientation (quat 0 0 0 -1),
+    whose pan zero is rotated pi from the real UR12e / ROS frame. Turning the
+    base by pi makes the scene's joint angles EQUAL the real robot's joint
+    angles (no pan offset anywhere), and puts the real Home pose
+    (pan -0.5, lift -90, elbow -90, wrist 1 -90, wrist 2 90, wrist 3 0)
+    facing the board. That is an ASSUMPTION about how the real arm is
+    mounted: pan = 0 points toward the board (sheet row A5).
+    """
+    base = root.find(".//body[@name='base']")
+    base.set("quat", "1 0 0 0")
+
+
+# The Menagerie UR10e model mounts tools 100 mm from the wrist-3 origin, but
+# the real UR10e/UR12e flange is d6 = 116.55 mm out. Measured on 2026-12-12:
+# the robot's own TCP pose (tcp_pose_broadcaster, pendant TCP offset = 0)
+# matches the wrist-3 frame + 115.6 mm along the tool axis (residual under
+# 1 mm), so ROS reports the FLANGE. Without this shift the sim gripper sat
+# 16.55 mm closer to the wrist than the real one, and every generated pose
+# would put the real gripper about 16.5 mm lower than planned.
+D6 = 0.11655
+MENAGERIE_TOOL_Y = 0.100
+# Hande length, measured with a ruler on 2026-12-12 (sheet row D4): flange
+# face to the bottom of the fingertips is "like 168" mm, so +-3 mm. The scene
+# fingers end 130 mm from the Hande body origin (pad centre 115, half height
+# 15), so the whole Hande is moved out by the difference. Without this the old
+# poses would have driven the real fingertips about 13 mm into the table at
+# the token pickup.
+FINGERTIP_FROM_FLANGE = 0.168
+SCENE_PAD_BOTTOM = 0.130
+
+
+def fix_flange(root):
+    """Put the flange and the Hande where they really are.
+
+    attachment_site goes to the real flange (116.55 mm from the wrist-3
+    origin). The Hande body, and the tool site that marks its TCP, go further
+    out so the fingertips end 168 mm from the flange.
+    """
+    flange = D6 - MENAGERIE_TOOL_Y
+    hande = flange + (FINGERTIP_FROM_FLANGE - SCENE_PAD_BOTTOM)
+    for sel, shift in ((".//site[@name='attachment_site']", flange),
+                       (".//site[@name='tool_site']", hande),
+                       (".//body[@name='hande']", hande)):
+        e = root.find(sel)
+        x, y, z = (float(v) for v in e.get("pos").split())
+        e.set("pos", f"{x:.6f} {y + shift:.6f} {z:.6f}")
 
 
 def retable(root):
@@ -248,6 +320,8 @@ def build(src, dst, funnel):
     tree = ET.parse(src)
     root = tree.getroot()
     root.set("model", Path(dst).stem)
+    face_board(root)
+    fix_flange(root)
     retable(root)
     build_board(root, funnel)
     retune_tokens(root)
